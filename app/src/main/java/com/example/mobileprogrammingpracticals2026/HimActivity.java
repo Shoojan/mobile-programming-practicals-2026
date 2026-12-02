@@ -60,7 +60,15 @@ public class HimActivity extends AppCompatActivity {
 
 
         // Navigate to Her page with gift
+        giftSendBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent giftIntent = new Intent(HimActivity.this, HerActivity.class);
+                giftIntent.putExtra("GIFT", selectedGift);
 
+                startActivityForResult(giftIntent, 1);
+            }
+        });
 
     }
 
@@ -69,7 +77,11 @@ public class HimActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
 
         // Grab the response from Her page
+        if(requestCode == 1 && resultCode == RESULT_OK && data != null){
+            String response = data.getStringExtra("GIFT_RESPONSE");
 
+            Toast.makeText(this, "Her response: "+response, Toast.LENGTH_SHORT).show();
+        }
 
     }
 }
