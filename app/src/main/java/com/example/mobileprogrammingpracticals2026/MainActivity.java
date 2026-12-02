@@ -11,6 +11,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.mobileprogrammingpracticals2026.fragments.FragmentDemoActivity;
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -25,7 +27,16 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // Navigate to Him Activity
+        ImageButton nav2Btn = findViewById(R.id.nav2Btn);
         ImageButton nav3Btn = findViewById(R.id.nav3Btn);
+
+        nav2Btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent navigateToFragmentIntent = new Intent(MainActivity.this, FragmentDemoActivity.class);
+                startActivity(navigateToFragmentIntent);
+            }
+        });
 
         nav3Btn.setOnClickListener(new View.OnClickListener() {
             @Override
