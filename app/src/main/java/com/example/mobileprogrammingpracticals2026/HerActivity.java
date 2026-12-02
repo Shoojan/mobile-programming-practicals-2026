@@ -1,6 +1,9 @@
 package com.example.mobileprogrammingpracticals2026;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -33,9 +36,33 @@ public class HerActivity extends AppCompatActivity {
         String[] emotions = getResources().getStringArray(R.array.emotions);
 
         // Retrieve the gift from Him
+        Intent giftIntent = getIntent();
+        String gift = giftIntent.getStringExtra("GIFT");
+        giftMessage.setText("Gift received: " + gift);
 
         // Determine the response based on the gift
+        replySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                response = emotions[position];
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+        });
 
         // Reply to Him
+        replyBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent responseIntent = new Intent();
+                responseIntent.putExtra("GIFT_RESPONSE", response);
+                setResult(RESULT_OK, responseIntent);
+                finish(); // Ends HerActivity and return back to HimActivity
+            }
+        });
+
     }
 }
