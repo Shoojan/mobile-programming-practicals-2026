@@ -12,23 +12,33 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.mobileprogrammingpracticals2026.fragments.FragmentDemoActivity;
+import com.example.mobileprogrammingpracticals2026.menus.MenuDemoActivity;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+//        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+//            return insets;
+//        });
 
         // Navigate to Him Activity
+        ImageButton nav1Btn = findViewById(R.id.nav1Btn);
         ImageButton nav2Btn = findViewById(R.id.nav2Btn);
         ImageButton nav3Btn = findViewById(R.id.nav3Btn);
+
+        nav1Btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent navigateToMenuIntent = new Intent(MainActivity.this, MenuDemoActivity.class);
+                startActivity(navigateToMenuIntent);
+            }
+        });
 
         nav2Btn.setOnClickListener(new View.OnClickListener() {
             @Override

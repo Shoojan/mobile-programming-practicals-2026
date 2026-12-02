@@ -33,6 +33,13 @@
             android:name=".fragments.FragmentDemoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".menus.MenuDemoActivity"
+            android:exported="false"
+            android:label="Menu Demo"
+            android:parentActivityName=".MainActivity"
+            android:theme="@style/Theme.AppCompat.Light.DarkActionBar"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
