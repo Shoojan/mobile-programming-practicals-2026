@@ -41,14 +41,30 @@ public class FragmentDemoActivity extends AppCompatActivity {
         femaleButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                loadFragment(new FemaleFragment());
+                FemaleFragment femaleFragment = new FemaleFragment();
+                loadFragment(femaleFragment);
             }
         });
 
     }
 
     private void loadFragment(Fragment fragment) {
+        FragmentManager fragmentManager = getSupportFragmentManager();
 
+        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+
+        fragmentTransaction.setCustomAnimations(
+                android.R.anim.fade_in,
+                android.R.anim.fade_out
+        );
+        fragmentTransaction.replace(R.id.genderFragment, fragment);
+
+        fragmentTransaction.commit();
+
+//        getSupportFragmentManager()
+//                .beginTransaction()
+//                .replace(R.id.genderFragment, fragment)
+//                .commit();
     }
 
 }
