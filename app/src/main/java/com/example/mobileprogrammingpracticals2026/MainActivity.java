@@ -1,11 +1,13 @@
 package com.example.mobileprogrammingpracticals2026;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -35,8 +37,30 @@ public class MainActivity extends AppCompatActivity {
         nav1Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent navigateToMenuIntent = new Intent(MainActivity.this, MenuDemoActivity.class);
-                startActivity(navigateToMenuIntent);
+
+                AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(
+                        MainActivity.this);
+                alertDialogBuilder
+                        .setTitle("Are you sure?")
+                        .setMessage("Do you want to navigate to Menu Page?")
+                        .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                Intent navigateToMenuIntent = new Intent(MainActivity.this, MenuDemoActivity.class);
+                                startActivity(navigateToMenuIntent);
+                            }
+                        })
+                        .setNegativeButton("No", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                finish();
+                            }
+                        });
+
+                AlertDialog alertDialog = alertDialogBuilder.create();
+                alertDialog.show();
+
+
             }
         });
 

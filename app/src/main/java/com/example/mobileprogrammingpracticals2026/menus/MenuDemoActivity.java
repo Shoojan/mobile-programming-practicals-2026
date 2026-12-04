@@ -37,16 +37,78 @@ public class MenuDemoActivity extends AppCompatActivity {
         Button popupButton = findViewById(R.id.popupButton);
 
         // Register the TextView for Context Menu
+        registerForContextMenu(contentTextView);
 
         // Register click listener for popup menu
+        popupButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PopupMenu popupMenu = new PopupMenu(MenuDemoActivity.this, v);
+
+                MenuInflater popupMenuInflater = popupMenu.getMenuInflater();
+                popupMenuInflater.inflate(R.menu.options, popupMenu.getMenu());
+
+                popupMenu.setOnMenuItemClickListener(
+                        new PopupMenu.OnMenuItemClickListener() {
+                    @Override
+                    public boolean onMenuItemClick(MenuItem item) {
+                        return false;
+                    }
+                });
+                popupMenu.show();
+
+            }
+        });
 
     }
 
     // 1. Option Menu
 
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater optionMenuInflater = getMenuInflater();
+        optionMenuInflater.inflate(R.menu.options, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int optionItemId = item.getItemId();
+        if(optionItemId == R.id.himMenu){
+            Toast.makeText(
+                    this,
+                    "Selected HIM",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }else if(optionItemId == R.id.herMenu){
+            Toast.makeText(
+                    this,
+                    "Selected HER",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+        return super.onOptionsItemSelected(item);
+
+    }
 
     // 2. Context Menu
 
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        MenuInflater contextMenuInflater = getMenuInflater();
+        contextMenuInflater.inflate(R.menu.options, menu);
+    }
+
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+        int optionItemId = item.getItemId();
+        if(optionItemId == R.id.himMenu){
+            Toast.makeText(this, "Selected HIM", Toast.LENGTH_SHORT).show();
+        }else if(optionItemId == R.id.herMenu){
+            Toast.makeText(this, "Selected HER", Toast.LENGTH_SHORT).show();
+        }
+        return super.onContextItemSelected(item);
+    }
 
     // 3. Popup Menu
 
