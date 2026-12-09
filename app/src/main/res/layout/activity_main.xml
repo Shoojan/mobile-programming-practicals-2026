@@ -55,6 +55,15 @@
                 android:scaleType="centerInside"
                 android:src="@drawable/nav_button_3" />
 
+            <ImageButton
+                android:id="@+id/nav4Btn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_margin="1dp"
+                android:background="@drawable/nav_circular_base"
+                android:scaleType="centerInside"
+                android:src="@drawable/nav_button_4" />
+
         </TableRow>
 
 

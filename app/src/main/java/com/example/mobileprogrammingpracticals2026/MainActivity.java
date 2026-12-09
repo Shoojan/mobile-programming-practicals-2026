@@ -6,13 +6,10 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+import com.example.mobileprogrammingpracticals2026.advanced.sqlite.SubjectActivity;
 import com.example.mobileprogrammingpracticals2026.fragments.FragmentDemoActivity;
 import com.example.mobileprogrammingpracticals2026.menus.MenuDemoActivity;
 
@@ -33,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
         ImageButton nav1Btn = findViewById(R.id.nav1Btn);
         ImageButton nav2Btn = findViewById(R.id.nav2Btn);
         ImageButton nav3Btn = findViewById(R.id.nav3Btn);
+        ImageButton nav4Btn = findViewById(R.id.nav4Btn);
 
         nav1Btn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -76,6 +74,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent navigationIntent = new Intent(MainActivity.this, HimActivity.class);
+                startActivity(navigationIntent);
+            }
+        });
+
+        nav4Btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent navigationIntent = new Intent(MainActivity.this, SubjectActivity.class);
                 startActivity(navigationIntent);
             }
         });
