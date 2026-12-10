@@ -33,6 +33,7 @@ import yuku.ambilwarna.AmbilWarnaDialog;
 public class SubjectActivity extends AppCompatActivity {
 
     private List<Subject> subjectList;
+    private ListView subjectListView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,7 +47,7 @@ public class SubjectActivity extends AppCompatActivity {
         });
 
         // Get object references of Views
-        ListView subjectListView = findViewById(R.id.subjectList);
+        subjectListView = findViewById(R.id.subjectList);
         FloatingActionButton subjectAddActionButton = findViewById(R.id.subjectAddActionButton);
 
         // Initialize the subject list
@@ -72,7 +73,8 @@ public class SubjectActivity extends AppCompatActivity {
 
     private void loadSubjects() {
         // Register adapter to ListView
-
+        SubjectAdapter subjectAdapter = new SubjectAdapter(this, subjectList);
+        subjectListView.setAdapter(subjectAdapter);
     }
 
     private void handleColorButton(Button colorButton, int[] selectedColor) {
