@@ -34,6 +34,7 @@ public class SubjectActivity extends AppCompatActivity {
 
     private List<Subject> subjectList;
     private ListView subjectListView;
+    private SQLiteDBHelper sqLiteDBHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +50,9 @@ public class SubjectActivity extends AppCompatActivity {
         // Get object references of Views
         subjectListView = findViewById(R.id.subjectList);
         FloatingActionButton subjectAddActionButton = findViewById(R.id.subjectAddActionButton);
+
+        // Initialize SQLite
+
 
         // Initialize the subject list
         this.subjectList = new ArrayList<>();
