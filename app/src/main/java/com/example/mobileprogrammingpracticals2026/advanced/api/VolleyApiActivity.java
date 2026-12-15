@@ -3,6 +3,7 @@ package com.example.mobileprogrammingpracticals2026.advanced.api;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -29,6 +30,10 @@ public class VolleyApiActivity extends AppCompatActivity {
 
     RequestQueue queue;
 
+    ProgressBar progressBar;
+    TextView resultApiTextView;
+    Button getApiButton, postApiButton;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,9 +45,11 @@ public class VolleyApiActivity extends AppCompatActivity {
             return insets;
         });
 
-        TextView resultApiTextView = findViewById(R.id.resultApiTextView);
-        Button getApiButton = findViewById(R.id.getApiButton);
-        Button postApiButton = findViewById(R.id.postApiButton);
+        resultApiTextView = findViewById(R.id.resultApiTextView);
+        getApiButton = findViewById(R.id.getApiButton);
+        postApiButton = findViewById(R.id.postApiButton);
+
+        progressBar = findViewById(R.id.progressBar);
 
         // Initialize the request queue
         queue = Volley.newRequestQueue(this);
@@ -50,49 +57,65 @@ public class VolleyApiActivity extends AppCompatActivity {
         getApiButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                getUsers(resultApiTextView);
+                getUsers();
             }
         });
 
         postApiButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                sendUser(resultApiTextView);
+                sendUser();
             }
         });
     }
 
+    private void showLoading(boolean loading) {
+        progressBar.setVisibility(
+                loading ? View.VISIBLE : View.GONE
+        );
+
+        getApiButton.setEnabled(!loading);
+        postApiButton.setEnabled(!loading);
+    }
+
     // GET: Retrieve users from API
-    private void getUsers(TextView resultApiTextView) {
+    private void getUsers() {
+        showLoading(true);
 
         JsonArrayRequest request = new JsonArrayRequest(
                 Request.Method.GET, fakeURL, null,
 
-               response -> {
-                   StringBuilder result = new StringBuilder();
+                response -> {
+                    showLoading(false);
 
-                   for (int i = 0; i < response.length(); i++) {
-                       JSONObject user = response.optJSONObject(i);
+                    StringBuilder result = new StringBuilder();
 
-                       result.append("Name: ")
-                               .append(user.optString("name"))
-                               .append("\nEmail: ")
-                               .append(user.optString("email"))
-                               .append("\n\n");
-                   }
+                    for (int i = 0; i < response.length(); i++) {
+                        JSONObject user = response.optJSONObject(i);
 
-                   resultApiTextView.setText(result.toString());
+                        result.append("Name: ")
+                                .append(user.optString("name"))
+                                .append("\nEmail: ")
+                                .append(user.optString("email"))
+                                .append("\n\n");
+                    }
 
-               },
+                    resultApiTextView.setText(result.toString());
 
-                error -> resultApiTextView.setText("Error: " + error.getMessage())
+                },
+
+                error -> {
+                    showLoading(false);
+                    resultApiTextView.setText("Error: " + error.getMessage());
+                }
         );
 
-        queue.add(request);
+        queue.<JSONArray>add(request);
     }
 
     // POST: Send a user to API
-    private void sendUser(TextView resultApiTextView) {
+    private void sendUser() {
+        showLoading(true);
 
         try {
             JSONObject user = new JSONObject();
@@ -102,16 +125,27 @@ public class VolleyApiActivity extends AppCompatActivity {
             JsonObjectRequest request = new JsonObjectRequest(
                     Request.Method.POST, fakeURL, user,
 
-                    response -> resultApiTextView.setText(
-                            "User sent successfully!\n\n" + response.toString()
-                    ),
+                    response -> {
+                        showLoading(false);
 
-                    error -> resultApiTextView.setText("Error: " + error.getMessage())
+                        resultApiTextView.setText(
+                                "User sent successfully!\n\n" + response.toString()
+                        );
+                    },
+
+                    error -> {
+                        showLoading(false);
+
+                        resultApiTextView.setText("Error: " + error.getMessage());
+                    }
             );
 
-            queue.add(request);
+            queue.<JSONObject>add(request);
 
-        } catch (JSONException e) {
+        } catch (
+                JSONException e) {
+            showLoading(false);
+
             e.printStackTrace();
         }
     }

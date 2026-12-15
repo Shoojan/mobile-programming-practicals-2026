@@ -22,6 +22,14 @@
         android:layout_height="wrap_content"
         android:text="[POST] Send User" />
 
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:visibility="gone"
+        android:indeterminate="true" />
+
     <TextView
         android:id="@+id/resultApiTextView"
         android:layout_width="match_parent"
