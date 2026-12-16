@@ -12,23 +12,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.Volley;
 import com.example.mobileprogrammingpracticals2026.R;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 public class VolleyApiActivity extends AppCompatActivity {
 
     private final String fakeURL = "https://jsonplaceholder.typicode.com/users";
 
-    RequestQueue queue;
+
 
     ProgressBar progressBar;
     TextView resultApiTextView;
@@ -52,7 +42,7 @@ public class VolleyApiActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
 
         // Initialize the request queue
-        queue = Volley.newRequestQueue(this);
+
 
         getApiButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -70,9 +60,7 @@ public class VolleyApiActivity extends AppCompatActivity {
     }
 
     private void showLoading(boolean loading) {
-        progressBar.setVisibility(
-                loading ? View.VISIBLE : View.GONE
-        );
+        progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
 
         getApiButton.setEnabled(!loading);
         postApiButton.setEnabled(!loading);
@@ -80,73 +68,11 @@ public class VolleyApiActivity extends AppCompatActivity {
 
     // GET: Retrieve users from API
     private void getUsers() {
-        showLoading(true);
 
-        JsonArrayRequest request = new JsonArrayRequest(
-                Request.Method.GET, fakeURL, null,
-
-                response -> {
-                    showLoading(false);
-
-                    StringBuilder result = new StringBuilder();
-
-                    for (int i = 0; i < response.length(); i++) {
-                        JSONObject user = response.optJSONObject(i);
-
-                        result.append("Name: ")
-                                .append(user.optString("name"))
-                                .append("\nEmail: ")
-                                .append(user.optString("email"))
-                                .append("\n\n");
-                    }
-
-                    resultApiTextView.setText(result.toString());
-
-                },
-
-                error -> {
-                    showLoading(false);
-                    resultApiTextView.setText("Error: " + error.getMessage());
-                }
-        );
-
-        queue.<JSONArray>add(request);
     }
 
     // POST: Send a user to API
     private void sendUser() {
-        showLoading(true);
 
-        try {
-            JSONObject user = new JSONObject();
-            user.put("name", "Ram Gurung");
-            user.put("email", "ram@example.com");
-
-            JsonObjectRequest request = new JsonObjectRequest(
-                    Request.Method.POST, fakeURL, user,
-
-                    response -> {
-                        showLoading(false);
-
-                        resultApiTextView.setText(
-                                "User sent successfully!\n\n" + response.toString()
-                        );
-                    },
-
-                    error -> {
-                        showLoading(false);
-
-                        resultApiTextView.setText("Error: " + error.getMessage());
-                    }
-            );
-
-            queue.<JSONObject>add(request);
-
-        } catch (
-                JSONException e) {
-            showLoading(false);
-
-            e.printStackTrace();
-        }
     }
 }
