@@ -52,13 +52,13 @@ public class SubjectActivity extends AppCompatActivity {
         FloatingActionButton subjectAddActionButton = findViewById(R.id.subjectAddActionButton);
 
         // Initialize SQLite
-
+        sqLiteDBHelper = new SQLiteDBHelper(this);
 
         // Initialize the subject list
         this.subjectList = new ArrayList<>();
-        this.subjectList.add(new Subject(1, "Mobile Programming", Color.GREEN));
-        this.subjectList.add(new Subject(2, "Advanced Java", Color.RED));
-        this.subjectList.add(new Subject(3, "Network Programming", Color.BLUE));
+//        this.subjectList.add(new Subject(1, "Mobile Programming", Color.GREEN));
+//        this.subjectList.add(new Subject(2, "Advanced Java", Color.RED));
+//        this.subjectList.add(new Subject(3, "Network Programming", Color.BLUE));
 
         // Register adapter to ListView
         loadSubjects();
@@ -76,6 +76,7 @@ public class SubjectActivity extends AppCompatActivity {
     }
 
     private void loadSubjects() {
+        subjectList = sqLiteDBHelper.fetchList();
         // Register adapter to ListView
         SubjectAdapter subjectAdapter = new SubjectAdapter(this, subjectList);
         subjectListView.setAdapter(subjectAdapter);
@@ -124,7 +125,8 @@ public class SubjectActivity extends AppCompatActivity {
             showSubjectDialog(selectedSubject);
             return true;
         } else if (itemId == R.id.subjectDeleteMenuItem) {
-            this.subjectList.remove(selectedSubject);
+//            this.subjectList.remove(selectedSubject);
+            sqLiteDBHelper.delete(selectedSubject.getId());
             // Refresh the list
             loadSubjects();
             return true;
@@ -160,7 +162,8 @@ public class SubjectActivity extends AppCompatActivity {
                 if (!name.isEmpty()) {
                     //Add new
                     if (subject == null) {
-                        subjectList.add(new Subject(color, name, color));
+//                        subjectList.add(new Subject(color, name, color));
+                        sqLiteDBHelper.add(new Subject(color, name, color));
                     }
                     //Update existing
                     else {
@@ -169,6 +172,8 @@ public class SubjectActivity extends AppCompatActivity {
                             Subject subject1 = subjectList.get(index);
                             subject1.setName(name);
                             subject1.setColor(selectedColor[0]);
+
+                            sqLiteDBHelper.update(subject1);
                         }
                     }
 
