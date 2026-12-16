@@ -9,6 +9,7 @@ import android.widget.ImageButton;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.mobileprogrammingpracticals2026.advanced.api.VolleyApiActivity;
 import com.example.mobileprogrammingpracticals2026.advanced.sqlite.SubjectActivity;
 import com.example.mobileprogrammingpracticals2026.fragments.FragmentDemoActivity;
 import com.example.mobileprogrammingpracticals2026.menus.MenuDemoActivity;
@@ -81,8 +82,20 @@ public class MainActivity extends AppCompatActivity {
         nav4Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent navigationIntent = new Intent(MainActivity.this, SubjectActivity.class);
-                startActivity(navigationIntent);
+                new AlertDialog.Builder(
+                        MainActivity.this)
+                        .setTitle("Choose")
+                        .setMessage("Where would you like to go?")
+                        .setPositiveButton("API Demo", (dialog, which) -> {
+                            Intent navigationIntent = new Intent(MainActivity.this, VolleyApiActivity.class);
+                            startActivity(navigationIntent);
+                        })
+                        .setNegativeButton("SQLite Demo", (dialog, which) -> {
+                            Intent navigationIntent = new Intent(MainActivity.this, SubjectActivity.class);
+                            startActivity(navigationIntent);
+                        })
+                        .create()
+                        .show();
             }
         });
 
